@@ -14,19 +14,18 @@ RxAppKit is a Swift Package that provides RxSwift reactive extensions for macOS 
 
 ```bash
 # Build
-swift build 2>&1 | xcsift
+swift build
 
 # Build with the optional AppKitPlus trait on
-swift build --traits AppKitPlus 2>&1 | xcsift
+swift build --traits AppKitPlus
 
-# Test. The verdict comes from swift test's own exit code, never from xcsift's summary:
-# xcsift always exits 0 and can report a failing test as passing. zsh: ${pipestatus[1]},
-# bash: ${PIPESTATUS[0]}.
-swift test 2>&1 | xcsift; echo "swift test exit=${pipestatus[1]}"
-swift test --traits AppKitPlus 2>&1 | xcsift; echo "swift test exit=${pipestatus[1]}"
+# Test. The verdict comes from swift test's own raw exit code; through a pipe use
+# zsh: ${pipestatus[1]}, bash: ${PIPESTATUS[0]}.
+swift test; echo "swift test exit=$?"
+swift test --traits AppKitPlus; echo "swift test exit=$?"
 
 # Build with Xcode (workspace includes example projects)
-xcodebuild -workspace RxAppKit.xcworkspace -scheme RxAppKit -configuration Debug build 2>&1 | xcsift
+swift-xcode-build build --workspace RxAppKit.xcworkspace --scheme RxAppKit --configuration Debug
 ```
 
 A clean run is **106 tests, 0 issues, exit code 0**, with or without the trait. The suite was
