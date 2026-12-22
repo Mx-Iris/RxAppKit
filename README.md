@@ -29,9 +29,9 @@ With the trait off, SwiftPM neither clones the repository nor downloads the fram
 requirement applies either way: that floor is AppKitPlus's, and SwiftPM enforces it on the package graph
 rather than at compile time.
 
-## Agent Skill (Claude Code and Codex)
+## Agent Skill (Claude Code, Codex, and Antigravity)
 
-This repo ships an agent skill — `rxappkit-bindings`, installable as a plugin in [Claude Code](https://docs.claude.com/en/docs/claude-code) and Codex — that teaches the agent how to use RxAppKit idiomatically so it stops reaching for `PublishRelay` + `@objc` plumbing or hand-rolling `NSTableViewDataSource` / `NSOutlineViewDataSource` / `NSCollectionViewDataSource` / `NSBrowserDelegate` for data that already lives in an Rx stream.
+This repo ships an agent skill — `rxappkit-bindings`, installable as a plugin in [Claude Code](https://docs.claude.com/en/docs/claude-code), Codex, and Antigravity — that teaches the agent how to use RxAppKit idiomatically so it stops reaching for `PublishRelay` + `@objc` plumbing or hand-rolling `NSTableViewDataSource` / `NSOutlineViewDataSource` / `NSCollectionViewDataSource` / `NSBrowserDelegate` for data that already lives in an Rx stream.
 
 It also surfaces the most easily missed feature: `Reactive` is `@dynamicMemberLookup`, and RxAppKit's `HasTargeAction` extension exposes **every** writable property on `NSControl` / `NSMenuItem` / `NSToolbarItem` / `NSGestureRecognizer` / `NSColorPanel` as a `ControlProperty` automatically.
 
@@ -66,6 +66,14 @@ codex plugin add rxappkit-bindings@rxappkit
 ```
 
 Codex reads the marketplace from [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json), which points at the same plugin directory. Updates: `codex plugin marketplace upgrade rxappkit`.
+
+### Install in Antigravity
+
+```bash
+agy plugin install https://github.com/Mx-Iris/RxAppKit/tree/main/plugins/rxappkit-bindings
+```
+
+Antigravity reads [`plugins/rxappkit-bindings/.antigravity-plugin/plugin.json`](plugins/rxappkit-bindings/.antigravity-plugin/plugin.json) directly from the plugin directory. Re-run the command above to update.
 
 ### Project-local (automatic when working inside this repo)
 

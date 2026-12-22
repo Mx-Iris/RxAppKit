@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "rxappkit-bindings",
+  "displayName": "RxAppKit Bindings",
+  "version": "1.0.0",
+  "description": "RxAppKit binding conventions for coding agents. Stops the PublishRelay+@objc antipattern, the hand-rolled NSXxxDataSource antipattern, and surfaces the @dynamicMemberLookup synthesis on every HasTargeAction conformer (NSControl, NSMenuItem, NSToolbarItem, NSGestureRecognizer, NSColorPanel).",
+  "suggestedPrompts": [
+    "Bind this NSOutlineView to an Rx stream",
+    "Replace this PublishRelay and @objc action",
+    "Drive this view's isHidden from an observable"
+  ],
+  "author": {
+    "name": "Mx-Iris",
+    "url": "https://github.com/Mx-Iris"
+  },
+  "homepage": "https://github.com/Mx-Iris/RxAppKit",
+  "repository": "https://github.com/Mx-Iris/RxAppKit",
+  "license": "MIT",
+  "keywords": ["rxswift", "appkit", "macos", "reactive", "bindings"]
+}
